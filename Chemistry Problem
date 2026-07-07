@@ -83,3 +83,396 @@ CREATE TABLE MatchLog
 
     NextState INT
 );
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS ProcessCompound$$
+
+CREATE PROCEDURE ProcessCompound
+(
+    IN pCompoundID INT
+)
+BEGIN
+
+    DECLARE vFormula VARCHAR(50);
+    DECLARE vLength INT;
+    DECLARE vPos INT DEFAULT 1;
+
+    DECLARE vChar CHAR(1);
+    DECLARE vType VARCHAR(20);
+
+    DECLARE vCurrentState INT DEFAULT 0;
+    DECLARE vNextState INT;
+
+    /* Read the formula */
+
+    SELECT Formula
+    INTO vFormula
+    FROM Compound
+    WHERE CompoundID = pCompoundID;
+
+    SET vLength = CHAR_LENGTH(vFormula);
+
+    /* Remove previous log */
+
+    DELETE FROM MatchLog
+    WHERE CompoundID = pCompoundID;
+
+    WHILE vPos <= vLength DO
+
+        SET vChar = SUBSTRING(vFormula, vPos, 1);
+
+        /* Character classification */
+
+        IF ASCII(vChar) BETWEEN ASCII('A') AND ASCII('Z') THEN
+
+            SET vType = 'UPPER';
+
+        ELSEIF ASCII(vChar) BETWEEN ASCII('a') AND ASCII('z') THEN
+
+            SET vType = 'LOWER';
+
+        ELSEIF ASCII(vChar) BETWEEN ASCII('0') AND ASCII('9') THEN
+
+            SET vType = 'DIGIT';
+
+        ELSEIF vChar = '^' THEN
+
+            SET vType = 'CARET';
+
+        ELSEIF vChar = '+' THEN
+
+            SET vType = 'PLUS';
+
+        ELSEIF vChar = '-' THEN
+
+            SET vType = 'MINUS';
+
+        ELSE
+
+            SET vType = 'INVALID';
+
+        END IF;
+
+        /* Find next state */
+
+        SELECT NextState
+        INTO vNextState
+        FROM FSMTransitions
+        WHERE CurrentState = vCurrentState
+          AND SymbolType = vType;
+
+        /* Invalid transition */
+
+        IF vNextState IS NULL THEN
+
+            LEAVE proc;
+
+        END IF;
+
+        INSERT INTO MatchLog
+        (
+            CompoundID,
+            PositionNo,
+            CharacterRead,
+            PreviousState,
+            NextState
+        )
+        VALUES
+        (
+            pCompoundID,
+            vPos,
+            vChar,
+            vCurrentState,
+            vNextState
+        );
+
+        SET vCurrentState = vNextState;
+
+        SET vPos = vPos + 1;
+
+    END WHILE;
+
+    proc: BEGIN END;
+
+END$$
+
+DELIMITER ;
+LEAVE proc;
+SET vPos = vLength + 1;
+IF vNextState IS NULL THEN
+
+    SET vPos = vLength + 1;
+
+ELSE
+
+    INSERT INTO MatchLog
+    (
+        CompoundID,
+        PositionNo,
+        CharacterRead,
+        PreviousState,
+        NextState
+    )
+    VALUES
+    (
+        pCompoundID,
+        vPos,
+        vChar,
+        vCurrentState,
+        vNextState
+    );
+
+    SET vCurrentState = vNextState;
+
+END IF;
+
+SET vPos = vPos + 1;
+CALL ProcessCompound(1);
+SELECT *
+FROM MatchLog
+ORDER BY StepNo;
+CALL ProcessCompound(2);
+SELECT *
+FROM MatchLog
+ORDER BY StepNo;
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS ProcessCompound$$
+
+CREATE PROCEDURE ProcessCompound
+(
+    IN pCompoundID INT
+)
+BEGIN
+
+    DECLARE vFormula VARCHAR(50);
+    DECLARE vLength INT DEFAULT 0;
+    DECLARE vPosition INT DEFAULT 1;
+
+    DECLARE vChar CHAR(1);
+    DECLARE vType VARCHAR(20);
+
+    DECLARE vCurrentState INT DEFAULT 0;
+    DECLARE vNextState INT;
+
+    /* Read the selected compound */
+
+    SELECT Formula
+    INTO vFormula
+    FROM Compound
+    WHERE CompoundID = pCompoundID;
+
+    /* Remove old log */
+
+    DELETE FROM MatchLog
+    WHERE CompoundID = pCompoundID;
+
+    SET vLength = CHAR_LENGTH(vFormula);
+
+    WHILE vPosition <= vLength DO
+
+        SET vChar = SUBSTRING(vFormula, vPosition, 1);
+
+        /* Determine character type */
+
+        IF ASCII(vChar) BETWEEN ASCII('A') AND ASCII('Z') THEN
+
+            SET vType = 'UPPER';
+
+        ELSEIF ASCII(vChar) BETWEEN ASCII('a') AND ASCII('z') THEN
+
+            SET vType = 'LOWER';
+
+        ELSEIF ASCII(vChar) BETWEEN ASCII('0') AND ASCII('9') THEN
+
+            SET vType = 'DIGIT';
+
+        ELSEIF vChar = '^' THEN
+
+            SET vType = 'CARET';
+
+        ELSEIF vChar = '+' THEN
+
+            SET vType = 'PLUS';
+
+        ELSEIF vChar = '-' THEN
+
+            SET vType = 'MINUS';
+
+        ELSE
+
+            SET vType = 'INVALID';
+
+        END IF;
+
+        /* Find next state */
+
+        SET vNextState = NULL;
+
+        SELECT NextState
+        INTO vNextState
+        FROM FSMTransitions
+        WHERE CurrentState = vCurrentState
+          AND SymbolType = vType
+        LIMIT 1;
+
+        /* Record transition only if valid */
+
+        IF vNextState IS NOT NULL THEN
+
+            INSERT INTO MatchLog
+            (
+                CompoundID,
+                PositionNo,
+                CharacterRead,
+                PreviousState,
+                NextState
+            )
+            VALUES
+            (
+                pCompoundID,
+                vPosition,
+                vChar,
+                vCurrentState,
+                vNextState
+            );
+
+            SET vCurrentState = vNextState;
+
+        END IF;
+
+        SET vPosition = vPosition + 1;
+
+    END WHILE;
+
+END$$
+
+DELIMITER ;
+CALL ProcessCompound(1);
+SELECT *
+FROM MatchLog;
+DROP TABLE IF EXISTS CompoundResult;
+
+CREATE TABLE CompoundResult
+(
+    CompoundID INT PRIMARY KEY,
+    Formula VARCHAR(50),
+    FinalState INT,
+    IsAccepted BOOLEAN
+);
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS ValidateCompound$$
+
+CREATE PROCEDURE ValidateCompound
+(
+    IN pCompoundID INT
+)
+BEGIN
+
+    DECLARE vFormula VARCHAR(50);
+    DECLARE vLength INT;
+    DECLARE vTransitions INT;
+    DECLARE vFinalState INT;
+    DECLARE vAccepted BOOLEAN;
+
+    /* Read formula */
+
+    SELECT Formula
+    INTO vFormula
+    FROM Compound
+    WHERE CompoundID = pCompoundID;
+
+    SET vLength = CHAR_LENGTH(vFormula);
+
+    /* Count transitions */
+
+    SELECT COUNT(*)
+    INTO vTransitions
+    FROM MatchLog
+    WHERE CompoundID = pCompoundID;
+
+    /* Determine last state */
+
+    SELECT NextState
+    INTO vFinalState
+    FROM MatchLog
+    WHERE CompoundID = pCompoundID
+    ORDER BY PositionNo DESC
+    LIMIT 1;
+
+    /* Accept only if every character was processed */
+
+    IF vTransitions = vLength THEN
+
+        SELECT IsAccepting
+        INTO vAccepted
+        FROM FSMStates
+        WHERE StateID = vFinalState;
+
+    ELSE
+
+        SET vAccepted = FALSE;
+
+    END IF;
+
+    DELETE FROM CompoundResult
+    WHERE CompoundID = pCompoundID;
+
+    INSERT INTO CompoundResult
+    (
+        CompoundID,
+        Formula,
+        FinalState,
+        IsAccepted
+    )
+    VALUES
+    (
+        pCompoundID,
+        vFormula,
+        vFinalState,
+        vAccepted
+    );
+
+END$$
+
+DELIMITER ;
+CALL ProcessCompound(1);
+
+CALL ValidateCompound(1);
+SELECT *
+FROM CompoundResult;
+CALL ProcessCompound(2);
+
+CALL ValidateCompound(2);
+SELECT *
+FROM CompoundResult;
+CALL ProcessCompound(1);
+CALL ValidateCompound(1);
+
+CALL ProcessCompound(2);
+CALL ValidateCompound(2);
+
+CALL ProcessCompound(3);
+CALL ValidateCompound(3);
+
+CALL ProcessCompound(4);
+CALL ValidateCompound(4);
+
+CALL ProcessCompound(5);
+CALL ValidateCompound(5);
+
+CALL ProcessCompound(6);
+CALL ValidateCompound(6);
+
+CALL ProcessCompound(7);
+CALL ValidateCompound(7);
+SELECT
+    CompoundID,
+    Formula,
+    CASE
+        WHEN IsAccepted = 1 THEN 'Accepted'
+        ELSE 'Rejected'
+    END AS Result
+FROM CompoundResult
+ORDER BY CompoundID;

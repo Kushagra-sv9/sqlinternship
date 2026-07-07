@@ -20,3 +20,66 @@ VALUES
 ('2H'),
 ('Na2Cl$');
 SELECT * FROM Compound;
+DROP TABLE IF EXISTS FSMStates;
+
+CREATE TABLE FSMStates
+(
+    StateID INT PRIMARY KEY,
+    StateName VARCHAR(50),
+    IsAccepting BOOLEAN
+);
+INSERT INTO FSMStates
+VALUES
+(0,'Start',FALSE),
+(1,'Element',TRUE),
+(2,'Number',TRUE),
+(3,'Charge',TRUE);
+SELECT * FROM FSMStates;
+DROP TABLE IF EXISTS FSMTransitions;
+
+CREATE TABLE FSMTransitions
+(
+    CurrentState INT,
+    SymbolType VARCHAR(20),
+    NextState INT,
+
+    PRIMARY KEY(CurrentState,SymbolType)
+);
+INSERT INTO FSMTransitions VALUES
+(0,'UPPER',1),
+
+(1,'LOWER',1),
+(1,'DIGIT',2),
+(1,'UPPER',1),
+(1,'CARET',3),
+(1,'PLUS',3),
+(1,'MINUS',3),
+
+(2,'DIGIT',2),
+(2,'UPPER',1),
+(2,'CARET',3),
+(2,'PLUS',3),
+(2,'MINUS',3),
+
+(3,'DIGIT',3),
+(3,'PLUS',3),
+(3,'MINUS',3);
+SELECT *
+FROM FSMTransitions
+ORDER BY CurrentState,SymbolType;
+DROP TABLE IF EXISTS MatchLog;
+
+CREATE TABLE MatchLog
+(
+    StepNo INT AUTO_INCREMENT PRIMARY KEY,
+
+    CompoundID INT,
+
+    PositionNo INT,
+
+    CharacterRead CHAR(1),
+
+    PreviousState INT,
+
+    NextState INT
+);

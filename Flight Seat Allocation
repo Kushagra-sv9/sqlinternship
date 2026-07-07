@@ -1,0 +1,1568 @@
+-- =====================================================
+-- FLIGHT SYSTEM PROJECT
+-- PART 1
+-- CREATE DATABASE AND PASSENGER TABLE
+-- =====================================================
+
+DROP DATABASE IF EXISTS Flight_system;
+
+CREATE DATABASE Flight_system;
+
+USE Flight_system;
+
+
+-- =====================================================
+-- PASSENGER TABLE
+-- =====================================================
+
+CREATE TABLE Passenger
+(
+    passenger_id INT PRIMARY KEY,
+
+    passenger_name VARCHAR(100) NOT NULL,
+
+    gender ENUM
+    (
+        'Male',
+        'Female'
+    ) NOT NULL,
+
+    age INT NOT NULL,
+
+    relation_in_family ENUM
+    (
+        'Single Male',
+        'Single Female',
+        'Husband',
+        'Wife',
+        'Son',
+        'Daughter'
+    ) NOT NULL,
+
+    pnr_number VARCHAR(20) NOT NULL,
+
+    ticket_price VARCHAR(20)
+);
+
+
+-- =====================================================
+-- VERIFY TABLE CREATION
+-- =====================================================
+
+DESCRIBE Passenger;
+-- =====================================================
+-- PART 2A
+-- INSERT FAMILIES 1 TO 30
+-- =====================================================
+
+INSERT INTO Passenger VALUES
+
+-- FAMILY 1
+(1,'Husband1','Male',35,'Husband','PNR1001',NULL),
+(2,'Wife1','Female',32,'Wife','PNR1001',NULL),
+(3,'Son1','Male',1,'Son','PNR1001',NULL),
+
+-- FAMILY 2
+(4,'Husband2','Male',36,'Husband','PNR1002',NULL),
+(5,'Wife2','Female',33,'Wife','PNR1002',NULL),
+(6,'Daughter2','Female',6,'Daughter','PNR1002',NULL),
+
+-- FAMILY 3
+(7,'Husband3','Male',38,'Husband','PNR1003',NULL),
+(8,'Wife3','Female',35,'Wife','PNR1003',NULL),
+(9,'Son3','Male',15,'Son','PNR1003',NULL),
+
+-- FAMILY 4
+(10,'Husband4','Male',40,'Husband','PNR1004',NULL),
+(11,'Wife4','Female',36,'Wife','PNR1004',NULL),
+(12,'Daughter4','Female',1,'Daughter','PNR1004',NULL),
+
+-- FAMILY 5
+(13,'Husband5','Male',37,'Husband','PNR1005',NULL),
+(14,'Wife5','Female',34,'Wife','PNR1005',NULL),
+(15,'Son5','Male',8,'Son','PNR1005',NULL),
+
+-- FAMILY 6
+(16,'Husband6','Male',39,'Husband','PNR1006',NULL),
+(17,'Wife6','Female',35,'Wife','PNR1006',NULL),
+(18,'Daughter6','Female',14,'Daughter','PNR1006',NULL),
+
+-- FAMILY 7
+(19,'Husband7','Male',42,'Husband','PNR1007',NULL),
+(20,'Wife7','Female',39,'Wife','PNR1007',NULL),
+(21,'Son7','Male',1,'Son','PNR1007',NULL),
+
+-- FAMILY 8
+(22,'Husband8','Male',35,'Husband','PNR1008',NULL),
+(23,'Wife8','Female',31,'Wife','PNR1008',NULL),
+(24,'Daughter8','Female',9,'Daughter','PNR1008',NULL),
+
+-- FAMILY 9
+(25,'Husband9','Male',41,'Husband','PNR1009',NULL),
+(26,'Wife9','Female',38,'Wife','PNR1009',NULL),
+(27,'Son9','Male',13,'Son','PNR1009',NULL),
+
+-- FAMILY 10
+(28,'Husband10','Male',36,'Husband','PNR1010',NULL),
+(29,'Wife10','Female',33,'Wife','PNR1010',NULL),
+(30,'Daughter10','Female',1,'Daughter','PNR1010',NULL),
+
+-- FAMILY 11
+(31,'Husband11','Male',40,'Husband','PNR1011',NULL),
+(32,'Wife11','Female',36,'Wife','PNR1011',NULL),
+(33,'Son11','Male',7,'Son','PNR1011',NULL),
+
+-- FAMILY 12
+(34,'Husband12','Male',38,'Husband','PNR1012',NULL),
+(35,'Wife12','Female',34,'Wife','PNR1012',NULL),
+(36,'Daughter12','Female',16,'Daughter','PNR1012',NULL),
+
+-- FAMILY 13
+(37,'Husband13','Male',37,'Husband','PNR1013',NULL),
+(38,'Wife13','Female',34,'Wife','PNR1013',NULL),
+(39,'Son13','Male',1,'Son','PNR1013',NULL),
+
+-- FAMILY 14
+(40,'Husband14','Male',39,'Husband','PNR1014',NULL),
+(41,'Wife14','Female',35,'Wife','PNR1014',NULL),
+(42,'Daughter14','Female',5,'Daughter','PNR1014',NULL),
+
+-- FAMILY 15
+(43,'Husband15','Male',41,'Husband','PNR1015',NULL),
+(44,'Wife15','Female',38,'Wife','PNR1015',NULL),
+(45,'Son15','Male',17,'Son','PNR1015',NULL),
+
+-- FAMILY 16
+(46,'Husband16','Male',36,'Husband','PNR1016',NULL),
+(47,'Wife16','Female',33,'Wife','PNR1016',NULL),
+(48,'Daughter16','Female',1,'Daughter','PNR1016',NULL),
+
+-- FAMILY 17
+(49,'Husband17','Male',43,'Husband','PNR1017',NULL),
+(50,'Wife17','Female',39,'Wife','PNR1017',NULL),
+(51,'Son17','Male',10,'Son','PNR1017',NULL),
+
+-- FAMILY 18
+(52,'Husband18','Male',38,'Husband','PNR1018',NULL),
+(53,'Wife18','Female',35,'Wife','PNR1018',NULL),
+(54,'Daughter18','Female',14,'Daughter','PNR1018',NULL),
+
+-- FAMILY 19
+(55,'Husband19','Male',40,'Husband','PNR1019',NULL),
+(56,'Wife19','Female',37,'Wife','PNR1019',NULL),
+(57,'Son19','Male',1,'Son','PNR1019',NULL),
+
+-- FAMILY 20
+(58,'Husband20','Male',39,'Husband','PNR1020',NULL),
+(59,'Wife20','Female',36,'Wife','PNR1020',NULL),
+(60,'Daughter20','Female',11,'Daughter','PNR1020',NULL),
+
+-- FAMILY 21
+(61,'Husband21','Male',38,'Husband','PNR1021',NULL),
+(62,'Wife21','Female',35,'Wife','PNR1021',NULL),
+
+-- FAMILY 22
+(63,'Husband22','Male',42,'Husband','PNR1022',NULL),
+(64,'Wife22','Female',39,'Wife','PNR1022',NULL),
+
+-- FAMILY 23
+(65,'Husband23','Male',36,'Husband','PNR1023',NULL),
+(66,'Wife23','Female',33,'Wife','PNR1023',NULL),
+
+-- FAMILY 24
+(67,'Husband24','Male',40,'Husband','PNR1024',NULL),
+(68,'Wife24','Female',37,'Wife','PNR1024',NULL),
+
+-- FAMILY 25
+(69,'Husband25','Male',37,'Husband','PNR1025',NULL),
+(70,'Wife25','Female',34,'Wife','PNR1025',NULL),
+
+-- FAMILY 26
+(71,'Husband26','Male',39,'Husband','PNR1026',NULL),
+(72,'Wife26','Female',36,'Wife','PNR1026',NULL),
+
+-- FAMILY 27
+(73,'Husband27','Male',41,'Husband','PNR1027',NULL),
+(74,'Wife27','Female',38,'Wife','PNR1027',NULL),
+
+-- FAMILY 28
+(75,'Husband28','Male',35,'Husband','PNR1028',NULL),
+(76,'Wife28','Female',32,'Wife','PNR1028',NULL),
+
+-- FAMILY 29
+(77,'Husband29','Male',44,'Husband','PNR1029',NULL),
+(78,'Wife29','Female',40,'Wife','PNR1029',NULL),
+
+-- FAMILY 30
+(79,'Husband30','Male',38,'Husband','PNR1030',NULL),
+(80,'Wife30','Female',35,'Wife','PNR1030',NULL);
+-- =====================================================
+-- PART 2B
+-- INSERT FAMILIES 31 TO 60
+-- =====================================================
+
+INSERT INTO Passenger VALUES
+
+-- FAMILY 31
+(81,'Husband31','Male',37,'Husband','PNR1031',NULL),
+(82,'Wife31','Female',34,'Wife','PNR1031',NULL),
+
+-- FAMILY 32
+(83,'Husband32','Male',43,'Husband','PNR1032',NULL),
+(84,'Wife32','Female',39,'Wife','PNR1032',NULL),
+
+-- FAMILY 33
+(85,'Husband33','Male',36,'Husband','PNR1033',NULL),
+(86,'Wife33','Female',33,'Wife','PNR1033',NULL),
+
+-- FAMILY 34
+(87,'Husband34','Male',40,'Husband','PNR1034',NULL),
+(88,'Wife34','Female',36,'Wife','PNR1034',NULL),
+
+-- FAMILY 35
+(89,'Husband35','Male',39,'Husband','PNR1035',NULL),
+(90,'Wife35','Female',35,'Wife','PNR1035',NULL),
+
+-- FAMILY 36
+(91,'Husband36','Male',41,'Husband','PNR1036',NULL),
+(92,'Wife36','Female',38,'Wife','PNR1036',NULL),
+
+-- FAMILY 37
+(93,'Husband37','Male',38,'Husband','PNR1037',NULL),
+(94,'Wife37','Female',35,'Wife','PNR1037',NULL),
+
+-- FAMILY 38
+(95,'Husband38','Male',42,'Husband','PNR1038',NULL),
+(96,'Wife38','Female',39,'Wife','PNR1038',NULL),
+
+-- FAMILY 39
+(97,'Husband39','Male',37,'Husband','PNR1039',NULL),
+(98,'Wife39','Female',34,'Wife','PNR1039',NULL),
+
+-- FAMILY 40
+(99,'Husband40','Male',40,'Husband','PNR1040',NULL),
+(100,'Wife40','Female',37,'Wife','PNR1040',NULL),
+
+
+-- =====================================================
+-- SINGLE PASSENGER FAMILIES (41–60)
+-- =====================================================
+
+-- FAMILY 41
+(101,'SingleMale41','Male',34,'Single Male','PNR1041',NULL),
+
+-- FAMILY 42
+(102,'SingleFemale42','Female',29,'Single Female','PNR1042',NULL),
+
+-- FAMILY 43
+(103,'SingleMale43','Male',45,'Single Male','PNR1043',NULL),
+
+-- FAMILY 44
+(104,'SingleFemale44','Female',31,'Single Female','PNR1044',NULL),
+
+-- FAMILY 45
+(105,'SingleMale45','Male',27,'Single Male','PNR1045',NULL),
+
+-- FAMILY 46
+(106,'SingleFemale46','Female',52,'Single Female','PNR1046',NULL),
+
+-- FAMILY 47
+(107,'SingleMale47','Male',38,'Single Male','PNR1047',NULL),
+
+-- FAMILY 48
+(108,'SingleFemale48','Female',26,'Single Female','PNR1048',NULL),
+
+-- FAMILY 49
+(109,'SingleMale49','Male',33,'Single Male','PNR1049',NULL),
+
+-- FAMILY 50
+(110,'SingleFemale50','Female',41,'Single Female','PNR1050',NULL),
+
+-- FAMILY 51
+(111,'SingleMale51','Male',36,'Single Male','PNR1051',NULL),
+
+-- FAMILY 52
+(112,'SingleFemale52','Female',28,'Single Female','PNR1052',NULL),
+
+-- FAMILY 53
+(113,'SingleMale53','Male',47,'Single Male','PNR1053',NULL),
+
+-- FAMILY 54
+(114,'SingleFemale54','Female',32,'Single Female','PNR1054',NULL),
+
+-- FAMILY 55
+(115,'SingleMale55','Male',39,'Single Male','PNR1055',NULL),
+
+-- FAMILY 56
+(116,'SingleFemale56','Female',30,'Single Female','PNR1056',NULL),
+
+-- FAMILY 57
+(117,'SingleMale57','Male',43,'Single Male','PNR1057',NULL),
+
+-- FAMILY 58
+(118,'SingleFemale58','Female',25,'Single Female','PNR1058',NULL),
+
+-- FAMILY 59
+(119,'SingleMale59','Male',35,'Single Male','PNR1059',NULL),
+
+-- FAMILY 60
+(120,'SingleFemale60','Female',40,'Single Female','PNR1060',NULL);
+SELECT COUNT(*) AS Total_Passengers
+FROM Passenger;
+SELECT
+    pnr_number,
+    COUNT(*) AS Family_Members
+FROM Passenger
+GROUP BY pnr_number
+ORDER BY pnr_number;
+-- =====================================================
+-- PART 3
+-- TICKET PRICE ALLOCATION BASED ON AGE
+-- =====================================================
+
+
+-- Passengers above 12 years
+UPDATE Passenger
+SET ticket_price = 'Full Price'
+WHERE age > 12;
+
+
+-- Children from 2 years to 12 years
+UPDATE Passenger
+SET ticket_price = '25% Off'
+WHERE age >= 2 AND age <= 12;
+
+
+-- Children below 2 years
+UPDATE Passenger
+SET ticket_price = '10% Price'
+WHERE age < 2;
+
+
+-- =====================================================
+-- VERIFICATION QUERIES
+-- =====================================================
+
+
+-- Display all passengers with their ticket category
+SELECT
+    passenger_id,
+    passenger_name,
+    age,
+    relation_in_family,
+    pnr_number,
+    ticket_price
+FROM Passenger
+ORDER BY passenger_id;
+
+
+-- Count passengers in each ticket category
+SELECT
+    ticket_price,
+    COUNT(*) AS Number_of_Passengers
+FROM Passenger
+GROUP BY ticket_price;
+SELECT *
+FROM Passenger
+WHERE age < 2;
+-- =====================================================
+-- PART 4
+-- CREATE SEATS BEFORE ALLOTMENT TABLE
+-- =====================================================
+
+CREATE TABLE seats_before_allotment
+(
+    Left_window_A VARCHAR(5),
+    Left_middle_B VARCHAR(5),
+    Left_aisle_C VARCHAR(5),
+    Right_aisle_D VARCHAR(5),
+    Right_middle_E VARCHAR(5),
+    Right_window_F VARCHAR(5)
+);
+INSERT INTO seats_before_allotment VALUES
+
+('A1','B1','C1','D1','E1','F1'),
+('A2','B2','C2','D2','E2','F2'),
+('A3','B3','C3','D3','E3','F3'),
+('A4','B4','C4','D4','E4','F4'),
+('A5','B5','C5','D5','E5','F5'),
+('A6','B6','C6','D6','E6','F6'),
+('A7','B7','C7','D7','E7','F7'),
+('A8','B8','C8','D8','E8','F8'),
+('A9','B9','C9','D9','E9','F9'),
+('A10','B10','C10','D10','E10','F10'),
+
+('A11','B11','C11','D11','E11','F11'),
+('A12','B12','C12','D12','E12','F12'),
+('A13','B13','C13','D13','E13','F13'),
+('A14','B14','C14','D14','E14','F14'),
+('A15','B15','C15','D15','E15','F15'),
+('A16','B16','C16','D16','E16','F16'),
+('A17','B17','C17','D17','E17','F17'),
+('A18','B18','C18','D18','E18','F18'),
+('A19','B19','C19','D19','E19','F19'),
+('A20','B20','C20','D20','E20','F20'),
+
+('A21','B21','C21','D21','E21','F21'),
+('A22','B22','C22','D22','E22','F22'),
+('A23','B23','C23','D23','E23','F23'),
+('A24','B24','C24','D24','E24','F24'),
+('A25','B25','C25','D25','E25','F25'),
+('A26','B26','C26','D26','E26','F26'),
+('A27','B27','C27','D27','E27','F27'),
+('A28','B28','C28','D28','E28','F28'),
+('A29','B29','C29','D29','E29','F29'),
+('A30','B30','C30','D30','E30','F30');
+SELECT *
+FROM seats_before_allotment;
+-- =====================================================
+-- PART 5
+-- CREATE FINAL SEATING ARRANGEMENT TABLE
+-- =====================================================
+
+CREATE TABLE seating_arrangement
+(
+    seat_no INT PRIMARY KEY,
+
+    seat_name VARCHAR(5) UNIQUE NOT NULL,
+
+    row_no INT NOT NULL,
+
+    column_no INT NOT NULL,
+
+    status VARCHAR(10) DEFAULT 'Vacant',
+
+    allotted_to VARCHAR(20) DEFAULT NULL
+);
+INSERT INTO seating_arrangement VALUES
+
+(1,'A1',1,1,'Vacant',NULL),
+(2,'A2',2,1,'Vacant',NULL),
+(3,'A3',3,1,'Vacant',NULL),
+(4,'A4',4,1,'Vacant',NULL),
+(5,'A5',5,1,'Vacant',NULL),
+(6,'A6',6,1,'Vacant',NULL),
+(7,'A7',7,1,'Vacant',NULL),
+(8,'A8',8,1,'Vacant',NULL),
+(9,'A9',9,1,'Vacant',NULL),
+(10,'A10',10,1,'Vacant',NULL),
+
+(11,'A11',11,1,'Vacant',NULL),
+(12,'A12',12,1,'Vacant',NULL),
+(13,'A13',13,1,'Vacant',NULL),
+(14,'A14',14,1,'Vacant',NULL),
+(15,'A15',15,1,'Vacant',NULL),
+(16,'A16',16,1,'Vacant',NULL),
+(17,'A17',17,1,'Vacant',NULL),
+(18,'A18',18,1,'Vacant',NULL),
+(19,'A19',19,1,'Vacant',NULL),
+(20,'A20',20,1,'Vacant',NULL),
+
+(21,'A21',21,1,'Vacant',NULL),
+(22,'A22',22,1,'Vacant',NULL),
+(23,'A23',23,1,'Vacant',NULL),
+(24,'A24',24,1,'Vacant',NULL),
+(25,'A25',25,1,'Vacant',NULL),
+(26,'A26',26,1,'Vacant',NULL),
+(27,'A27',27,1,'Vacant',NULL),
+(28,'A28',28,1,'Vacant',NULL),
+(29,'A29',29,1,'Vacant',NULL),
+(30,'A30',30,1,'Vacant',NULL);
+-- =====================================================
+-- PART 5 - SECTION 2
+-- INSERT LEFT MIDDLE SEATS (B1 - B30)
+-- =====================================================
+
+INSERT INTO seating_arrangement VALUES
+
+(31,'B1',1,2,'Vacant',NULL),
+(32,'B2',2,2,'Vacant',NULL),
+(33,'B3',3,2,'Vacant',NULL),
+(34,'B4',4,2,'Vacant',NULL),
+(35,'B5',5,2,'Vacant',NULL),
+(36,'B6',6,2,'Vacant',NULL),
+(37,'B7',7,2,'Vacant',NULL),
+(38,'B8',8,2,'Vacant',NULL),
+(39,'B9',9,2,'Vacant',NULL),
+(40,'B10',10,2,'Vacant',NULL),
+
+(41,'B11',11,2,'Vacant',NULL),
+(42,'B12',12,2,'Vacant',NULL),
+(43,'B13',13,2,'Vacant',NULL),
+(44,'B14',14,2,'Vacant',NULL),
+(45,'B15',15,2,'Vacant',NULL),
+(46,'B16',16,2,'Vacant',NULL),
+(47,'B17',17,2,'Vacant',NULL),
+(48,'B18',18,2,'Vacant',NULL),
+(49,'B19',19,2,'Vacant',NULL),
+(50,'B20',20,2,'Vacant',NULL),
+
+(51,'B21',21,2,'Vacant',NULL),
+(52,'B22',22,2,'Vacant',NULL),
+(53,'B23',23,2,'Vacant',NULL),
+(54,'B24',24,2,'Vacant',NULL),
+(55,'B25',25,2,'Vacant',NULL),
+(56,'B26',26,2,'Vacant',NULL),
+(57,'B27',27,2,'Vacant',NULL),
+(58,'B28',28,2,'Vacant',NULL),
+(59,'B29',29,2,'Vacant',NULL),
+(60,'B30',30,2,'Vacant',NULL);
+-- =====================================================
+-- PART 5 - SECTION 3
+-- INSERT LEFT AISLE SEATS (C1 - C30)
+-- =====================================================
+
+INSERT INTO seating_arrangement VALUES
+
+(61,'C1',1,3,'Vacant',NULL),
+(62,'C2',2,3,'Vacant',NULL),
+(63,'C3',3,3,'Vacant',NULL),
+(64,'C4',4,3,'Vacant',NULL),
+(65,'C5',5,3,'Vacant',NULL),
+(66,'C6',6,3,'Vacant',NULL),
+(67,'C7',7,3,'Vacant',NULL),
+(68,'C8',8,3,'Vacant',NULL),
+(69,'C9',9,3,'Vacant',NULL),
+(70,'C10',10,3,'Vacant',NULL),
+
+(71,'C11',11,3,'Vacant',NULL),
+(72,'C12',12,3,'Vacant',NULL),
+(73,'C13',13,3,'Vacant',NULL),
+(74,'C14',14,3,'Vacant',NULL),
+(75,'C15',15,3,'Vacant',NULL),
+(76,'C16',16,3,'Vacant',NULL),
+(77,'C17',17,3,'Vacant',NULL),
+(78,'C18',18,3,'Vacant',NULL),
+(79,'C19',19,3,'Vacant',NULL),
+(80,'C20',20,3,'Vacant',NULL),
+
+(81,'C21',21,3,'Vacant',NULL),
+(82,'C22',22,3,'Vacant',NULL),
+(83,'C23',23,3,'Vacant',NULL),
+(84,'C24',24,3,'Vacant',NULL),
+(85,'C25',25,3,'Vacant',NULL),
+(86,'C26',26,3,'Vacant',NULL),
+(87,'C27',27,3,'Vacant',NULL),
+(88,'C28',28,3,'Vacant',NULL),
+(89,'C29',29,3,'Vacant',NULL),
+(90,'C30',30,3,'Vacant',NULL);
+-- =====================================================
+-- PART 5 - SECTION 4
+-- INSERT RIGHT AISLE SEATS (D1 - D30)
+-- =====================================================
+
+INSERT INTO seating_arrangement VALUES
+
+(91,'D1',1,4,'Vacant',NULL),
+(92,'D2',2,4,'Vacant',NULL),
+(93,'D3',3,4,'Vacant',NULL),
+(94,'D4',4,4,'Vacant',NULL),
+(95,'D5',5,4,'Vacant',NULL),
+(96,'D6',6,4,'Vacant',NULL),
+(97,'D7',7,4,'Vacant',NULL),
+(98,'D8',8,4,'Vacant',NULL),
+(99,'D9',9,4,'Vacant',NULL),
+(100,'D10',10,4,'Vacant',NULL),
+
+(101,'D11',11,4,'Vacant',NULL),
+(102,'D12',12,4,'Vacant',NULL),
+(103,'D13',13,4,'Vacant',NULL),
+(104,'D14',14,4,'Vacant',NULL),
+(105,'D15',15,4,'Vacant',NULL),
+(106,'D16',16,4,'Vacant',NULL),
+(107,'D17',17,4,'Vacant',NULL),
+(108,'D18',18,4,'Vacant',NULL),
+(109,'D19',19,4,'Vacant',NULL),
+(110,'D20',20,4,'Vacant',NULL),
+
+(111,'D21',21,4,'Vacant',NULL),
+(112,'D22',22,4,'Vacant',NULL),
+(113,'D23',23,4,'Vacant',NULL),
+(114,'D24',24,4,'Vacant',NULL),
+(115,'D25',25,4,'Vacant',NULL),
+(116,'D26',26,4,'Vacant',NULL),
+(117,'D27',27,4,'Vacant',NULL),
+(118,'D28',28,4,'Vacant',NULL),
+(119,'D29',29,4,'Vacant',NULL),
+(120,'D30',30,4,'Vacant',NULL);
+-- =====================================================
+-- PART 5 - SECTION 5
+-- INSERT RIGHT MIDDLE SEATS (E1 - E30)
+-- =====================================================
+
+INSERT INTO seating_arrangement VALUES
+
+(121,'E1',1,5,'Vacant',NULL),
+(122,'E2',2,5,'Vacant',NULL),
+(123,'E3',3,5,'Vacant',NULL),
+(124,'E4',4,5,'Vacant',NULL),
+(125,'E5',5,5,'Vacant',NULL),
+(126,'E6',6,5,'Vacant',NULL),
+(127,'E7',7,5,'Vacant',NULL),
+(128,'E8',8,5,'Vacant',NULL),
+(129,'E9',9,5,'Vacant',NULL),
+(130,'E10',10,5,'Vacant',NULL),
+
+(131,'E11',11,5,'Vacant',NULL),
+(132,'E12',12,5,'Vacant',NULL),
+(133,'E13',13,5,'Vacant',NULL),
+(134,'E14',14,5,'Vacant',NULL),
+(135,'E15',15,5,'Vacant',NULL),
+(136,'E16',16,5,'Vacant',NULL),
+(137,'E17',17,5,'Vacant',NULL),
+(138,'E18',18,5,'Vacant',NULL),
+(139,'E19',19,5,'Vacant',NULL),
+(140,'E20',20,5,'Vacant',NULL),
+
+(141,'E21',21,5,'Vacant',NULL),
+(142,'E22',22,5,'Vacant',NULL),
+(143,'E23',23,5,'Vacant',NULL),
+(144,'E24',24,5,'Vacant',NULL),
+(145,'E25',25,5,'Vacant',NULL),
+(146,'E26',26,5,'Vacant',NULL),
+(147,'E27',27,5,'Vacant',NULL),
+(148,'E28',28,5,'Vacant',NULL),
+(149,'E29',29,5,'Vacant',NULL),
+(150,'E30',30,5,'Vacant',NULL);
+-- =====================================================
+-- PART 5 - SECTION 6
+-- INSERT RIGHT WINDOW SEATS (F1 - F30)
+-- =====================================================
+
+INSERT INTO seating_arrangement VALUES
+
+(151,'F1',1,6,'Vacant',NULL),
+(152,'F2',2,6,'Vacant',NULL),
+(153,'F3',3,6,'Vacant',NULL),
+(154,'F4',4,6,'Vacant',NULL),
+(155,'F5',5,6,'Vacant',NULL),
+(156,'F6',6,6,'Vacant',NULL),
+(157,'F7',7,6,'Vacant',NULL),
+(158,'F8',8,6,'Vacant',NULL),
+(159,'F9',9,6,'Vacant',NULL),
+(160,'F10',10,6,'Vacant',NULL),
+
+(161,'F11',11,6,'Vacant',NULL),
+(162,'F12',12,6,'Vacant',NULL),
+(163,'F13',13,6,'Vacant',NULL),
+(164,'F14',14,6,'Vacant',NULL),
+(165,'F15',15,6,'Vacant',NULL),
+(166,'F16',16,6,'Vacant',NULL),
+(167,'F17',17,6,'Vacant',NULL),
+(168,'F18',18,6,'Vacant',NULL),
+(169,'F19',19,6,'Vacant',NULL),
+(170,'F20',20,6,'Vacant',NULL),
+
+(171,'F21',21,6,'Vacant',NULL),
+(172,'F22',22,6,'Vacant',NULL),
+(173,'F23',23,6,'Vacant',NULL),
+(174,'F24',24,6,'Vacant',NULL),
+(175,'F25',25,6,'Vacant',NULL),
+(176,'F26',26,6,'Vacant',NULL),
+(177,'F27',27,6,'Vacant',NULL),
+(178,'F28',28,6,'Vacant',NULL),
+(179,'F29',29,6,'Vacant',NULL),
+(180,'F30',30,6,'Vacant',NULL);
+SELECT status, COUNT(*) AS Number_of_Seats
+FROM seating_arrangement
+GROUP BY status;
+-- =====================================================
+-- PART 6
+-- FINAL AUTOMATIC SEAT ALLOCATION PROCEDURE
+-- =====================================================
+
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS AllocateSeats $$
+
+CREATE PROCEDURE AllocateSeats()
+
+BEGIN
+
+    -- =================================================
+    -- VARIABLE DECLARATIONS
+    -- =================================================
+
+    DECLARE done INT DEFAULT 0;
+
+    DECLARE v_pnr VARCHAR(20);
+
+    DECLARE family_size INT;
+
+
+    DECLARE left_count INT;
+
+    DECLARE right_count INT;
+
+
+    DECLARE preferred_side VARCHAR(10);
+
+
+    DECLARE r INT;
+
+
+    DECLARE seat_found INT;
+
+
+    -- =================================================
+    -- CURSOR:
+    -- Only passengers whose age is 2 or above
+    -- need a seat
+    -- =================================================
+
+    DECLARE family_cursor CURSOR FOR
+
+        SELECT
+            pnr_number,
+            COUNT(*)
+        FROM Passenger
+        WHERE age >= 2
+        GROUP BY pnr_number
+        ORDER BY pnr_number;
+
+
+    -- Cursor completion handler
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+    SET done = 1;
+
+
+    -- =================================================
+    -- OPEN CURSOR
+    -- =================================================
+
+    OPEN family_cursor;
+
+
+    family_loop:
+    LOOP
+
+
+        FETCH family_cursor
+        INTO v_pnr, family_size;
+
+
+        IF done = 1 THEN
+
+            LEAVE family_loop;
+
+        END IF;
+
+
+        -- =============================================
+        -- Reset allocation flag
+        -- =============================================
+
+        SET seat_found = 0;
+
+
+        -- =============================================
+        -- Count current left side occupancy
+        -- Columns 1,2,3 represent left side
+        -- =============================================
+
+        SELECT COUNT(*)
+        INTO left_count
+        FROM seating_arrangement
+        WHERE status = 'Allotted'
+        AND column_no IN (1,2,3);
+
+
+        -- =============================================
+        -- Count current right side occupancy
+        -- Columns 4,5,6 represent right side
+        -- =============================================
+
+        SELECT COUNT(*)
+        INTO right_count
+        FROM seating_arrangement
+        WHERE status = 'Allotted'
+        AND column_no IN (4,5,6);
+
+
+        -- =============================================
+        -- Decide which side to try first
+        -- =============================================
+
+        IF left_count <= right_count THEN
+
+            SET preferred_side = 'LEFT';
+
+        ELSE
+
+            SET preferred_side = 'RIGHT';
+
+        END IF;
+
+
+        -- =============================================
+        -- Start searching rows
+        -- =============================================
+
+        SET r = 1;
+
+
+        row_search:
+        WHILE r <= 30 DO
+
+
+            -- Exit row search if seats already allotted
+
+            IF seat_found = 1 THEN
+
+                LEAVE row_search;
+
+            END IF;
+            -- =============================================
+            -- LEFT SIDE ALLOCATION
+            -- =============================================
+
+            IF preferred_side = 'LEFT' THEN
+
+
+                -- =========================================
+                -- SINGLE PASSENGER
+                -- Priority: C -> B -> A
+                -- =========================================
+
+                IF family_size = 1 THEN
+
+
+                    IF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('C', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name = CONCAT('C', r);
+
+                        SET seat_found = 1;
+
+
+                    ELSEIF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('B', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name = CONCAT('B', r);
+
+                        SET seat_found = 1;
+
+
+                    ELSEIF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('A', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name = CONCAT('A', r);
+
+                        SET seat_found = 1;
+
+
+                    END IF;
+
+
+                END IF;
+
+
+                -- =========================================
+                -- COUPLE (2 MEMBERS)
+                -- Priority: C + B
+                -- =========================================
+
+                IF family_size = 2 THEN
+
+
+                    IF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('C', r)
+                        AND status = 'Vacant'
+                    )
+                    AND EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('B', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name IN
+                        (
+                            CONCAT('C', r),
+                            CONCAT('B', r)
+                        );
+
+                        SET seat_found = 1;
+
+
+                    END IF;
+
+
+                END IF;
+
+
+
+                -- =========================================
+                -- FAMILY OF 3 MEMBERS
+                -- Priority: C + B + A
+                -- =========================================
+
+                IF family_size = 3 THEN
+
+
+                    IF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('C', r)
+                        AND status = 'Vacant'
+                    )
+                    AND EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('B', r)
+                        AND status = 'Vacant'
+                    )
+                    AND EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('A', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name IN
+                        (
+                            CONCAT('C', r),
+                            CONCAT('B', r),
+                            CONCAT('A', r)
+                        );
+
+
+                        SET seat_found = 1;
+
+
+                    END IF;
+
+
+                END IF;
+
+
+            END IF;
+            -- =============================================
+            -- RIGHT SIDE ALLOCATION
+            -- =============================================
+
+            IF preferred_side = 'RIGHT' THEN
+
+
+                -- =========================================
+                -- SINGLE PASSENGER
+                -- Priority: D -> E -> F
+                -- =========================================
+
+                IF family_size = 1 THEN
+
+
+                    IF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('D', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name = CONCAT('D', r);
+
+                        SET seat_found = 1;
+
+
+                    ELSEIF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('E', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name = CONCAT('E', r);
+
+                        SET seat_found = 1;
+
+
+                    ELSEIF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('F', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name = CONCAT('F', r);
+
+                        SET seat_found = 1;
+
+
+                    END IF;
+
+
+                END IF;
+
+
+                -- =========================================
+                -- COUPLE (2 MEMBERS)
+                -- Priority: D + E
+                -- =========================================
+
+                IF family_size = 2 THEN
+
+
+                    IF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('D', r)
+                        AND status = 'Vacant'
+                    )
+                    AND EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('E', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name IN
+                        (
+                            CONCAT('D', r),
+                            CONCAT('E', r)
+                        );
+
+
+                        SET seat_found = 1;
+
+
+                    END IF;
+
+
+                END IF;
+
+
+                -- =========================================
+                -- FAMILY OF 3 MEMBERS
+                -- Priority: D + E + F
+                -- =========================================
+
+                IF family_size = 3 THEN
+
+
+                    IF EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('D', r)
+                        AND status = 'Vacant'
+                    )
+                    AND EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('E', r)
+                        AND status = 'Vacant'
+                    )
+                    AND EXISTS
+                    (
+                        SELECT *
+                        FROM seating_arrangement
+                        WHERE seat_name = CONCAT('F', r)
+                        AND status = 'Vacant'
+                    )
+                    THEN
+
+
+                        UPDATE seating_arrangement
+                        SET status = 'Allotted',
+                            allotted_to = v_pnr
+                        WHERE seat_name IN
+                        (
+                            CONCAT('D', r),
+                            CONCAT('E', r),
+                            CONCAT('F', r)
+                        );
+
+
+                        SET seat_found = 1;
+
+
+                    END IF;
+
+
+                END IF;
+
+
+            END IF;
+            -- =============================================
+            -- FALLBACK LOGIC
+            -- If preferred side failed, try opposite side
+            -- =============================================
+
+
+            IF seat_found = 0 THEN
+
+
+                -- =========================================
+                -- Preferred LEFT failed
+                -- Try RIGHT side
+                -- =========================================
+
+                IF preferred_side = 'LEFT' THEN
+
+
+                    -- SINGLE PASSENGER
+                    IF family_size = 1 THEN
+
+
+                        IF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('D', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name = CONCAT('D', r);
+
+                            SET seat_found = 1;
+
+
+                        ELSEIF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('E', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name = CONCAT('E', r);
+
+                            SET seat_found = 1;
+
+
+                        ELSEIF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('F', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name = CONCAT('F', r);
+
+                            SET seat_found = 1;
+
+                        END IF;
+
+
+                    END IF;
+
+
+                    -- COUPLE
+                    IF family_size = 2 THEN
+
+
+                        IF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('D', r)
+                            AND status = 'Vacant'
+                        )
+                        AND EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('E', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name IN
+                            (
+                                CONCAT('D', r),
+                                CONCAT('E', r)
+                            );
+
+
+                            SET seat_found = 1;
+
+
+                        END IF;
+
+
+                    END IF;
+
+
+                    -- FAMILY OF 3 MEMBERS
+                    IF family_size = 3 THEN
+
+
+                        IF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('D', r)
+                            AND status = 'Vacant'
+                        )
+                        AND EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('E', r)
+                            AND status = 'Vacant'
+                        )
+                        AND EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('F', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name IN
+                            (
+                                CONCAT('D', r),
+                                CONCAT('E', r),
+                                CONCAT('F', r)
+                            );
+
+
+                            SET seat_found = 1;
+
+
+                        END IF;
+
+
+                    END IF;
+
+
+                END IF;
+                -- =========================================
+                -- Preferred RIGHT failed
+                -- Try LEFT side
+                -- =========================================
+
+                IF preferred_side = 'RIGHT' THEN
+
+
+                    -- SINGLE PASSENGER
+                    IF family_size = 1 THEN
+
+
+                        IF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('C', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name = CONCAT('C', r);
+
+                            SET seat_found = 1;
+
+
+                        ELSEIF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('B', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name = CONCAT('B', r);
+
+                            SET seat_found = 1;
+
+
+                        ELSEIF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('A', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name = CONCAT('A', r);
+
+                            SET seat_found = 1;
+
+
+                        END IF;
+
+
+                    END IF;
+
+
+
+                    -- COUPLE
+                    IF family_size = 2 THEN
+
+
+                        IF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('C', r)
+                            AND status = 'Vacant'
+                        )
+                        AND EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('B', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name IN
+                            (
+                                CONCAT('C', r),
+                                CONCAT('B', r)
+                            );
+
+
+                            SET seat_found = 1;
+
+
+                        END IF;
+
+
+                    END IF;
+
+
+
+                    -- FAMILY OF 3 MEMBERS
+                    IF family_size = 3 THEN
+
+
+                        IF EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('C', r)
+                            AND status = 'Vacant'
+                        )
+                        AND EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('B', r)
+                            AND status = 'Vacant'
+                        )
+                        AND EXISTS
+                        (
+                            SELECT *
+                            FROM seating_arrangement
+                            WHERE seat_name = CONCAT('A', r)
+                            AND status = 'Vacant'
+                        )
+                        THEN
+
+
+                            UPDATE seating_arrangement
+                            SET status = 'Allotted',
+                                allotted_to = v_pnr
+                            WHERE seat_name IN
+                            (
+                                CONCAT('C', r),
+                                CONCAT('B', r),
+                                CONCAT('A', r)
+                            );
+
+
+                            SET seat_found = 1;
+
+
+                        END IF;
+
+
+                    END IF;
+
+
+                END IF;
+
+
+            END IF;
+            -- =============================================
+            -- Move to next row if no seats allotted
+            -- =============================================
+
+            SET r = r + 1;
+
+
+        END WHILE row_search;
+
+
+    END LOOP family_loop;
+
+
+    -- =============================================
+    -- Close cursor
+    -- =============================================
+
+    CLOSE family_cursor;
+
+
+END $$
+
+DELIMITER ;
+
+
+-- =====================================================
+-- EXECUTE THE SEAT ALLOCATION PROCEDURE
+-- =====================================================
+
+CALL AllocateSeats();
+
+
+-- =====================================================
+-- VERIFICATION QUERY 1
+-- Display complete seating arrangement
+-- =====================================================
+
+SELECT
+    seat_no,
+    seat_name,
+    row_no,
+    column_no,
+    status,
+    allotted_to
+FROM seating_arrangement
+ORDER BY seat_no;
+
+
+-- =====================================================
+-- VERIFICATION QUERY 2
+-- Count allotted and vacant seats
+-- =====================================================
+
+SELECT
+    status,
+    COUNT(*) AS Total_Seats
+FROM seating_arrangement
+GROUP BY status;
+
+
+-- =====================================================
+-- VERIFICATION QUERY 3
+-- Check seat distribution by PNR
+-- =====================================================
+
+SELECT
+    allotted_to AS PNR_Number,
+    COUNT(*) AS Seats_Allotted
+FROM seating_arrangement
+WHERE allotted_to IS NOT NULL
+GROUP BY allotted_to
+ORDER BY allotted_to;
+
+
+-- =====================================================
+-- VERIFICATION QUERY 4
+-- Check passengers below 2 years who did not get seats
+-- =====================================================
+
+SELECT
+    passenger_id,
+    passenger_name,
+    age,
+    relation_in_family,
+    pnr_number
+FROM Passenger
+WHERE age < 2;

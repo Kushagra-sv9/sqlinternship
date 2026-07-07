@@ -1,0 +1,273 @@
+DROP DATABASE IF EXISTS KMeansDB;
+CREATE DATABASE KMeansDB;
+USE KMeansDB;
+DROP TABLE IF EXISTS DataPoints;
+
+CREATE TABLE DataPoints
+(
+    PointID INT AUTO_INCREMENT PRIMARY KEY,
+    X DOUBLE NOT NULL,
+    Y DOUBLE NOT NULL,
+    ClusterID INT NULL
+);
+INSERT INTO DataPoints(X,Y) VALUES
+(2,10),
+(2,5),
+(8,4),
+(5,8),
+(7,5),
+(6,4),
+(1,2),
+(4,9);
+SELECT * FROM DataPoints;
+DROP TABLE IF EXISTS Centroids;
+
+CREATE TABLE Centroids
+(
+    ClusterID INT PRIMARY KEY,
+    X DOUBLE,
+    Y DOUBLE
+);
+INSERT INTO Centroids VALUES
+(1,2,10),
+(2,5,8);
+SELECT * FROM Centroids;
+DELIMITER $$
+
+DROP FUNCTION IF EXISTS EuclideanDistance$$
+
+CREATE FUNCTION EuclideanDistance
+(
+    x1 DOUBLE,
+    y1 DOUBLE,
+    x2 DOUBLE,
+    y2 DOUBLE
+)
+RETURNS DOUBLE
+DETERMINISTIC
+BEGIN
+
+    RETURN SQRT(
+        ((x2-x1)*(x2-x1))
+        +
+        ((y2-y1)*(y2-y1))
+    );
+
+END$$
+
+DELIMITER ;
+SELECT EuclideanDistance(2,10,5,8);
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS AssignClusters$$
+
+CREATE PROCEDURE AssignClusters()
+BEGIN
+
+    DECLARE vPointID INT;
+    DECLARE vMaxID INT;
+
+    DECLARE vX DOUBLE;
+    DECLARE vY DOUBLE;
+
+    DECLARE d1 DOUBLE;
+    DECLARE d2 DOUBLE;
+
+    /* Get highest PointID */
+
+    SELECT MAX(PointID)
+    INTO vMaxID
+    FROM DataPoints;
+
+    SET vPointID = 1;
+
+    WHILE vPointID <= vMaxID DO
+
+        /* Read current point */
+
+        SELECT X, Y
+        INTO vX, vY
+        FROM DataPoints
+        WHERE PointID = vPointID;
+
+        /* Distance to centroid 1 */
+
+        SELECT EuclideanDistance
+        (
+            vX,
+            vY,
+            X,
+            Y
+        )
+        INTO d1
+        FROM Centroids
+        WHERE ClusterID = 1;
+
+        /* Distance to centroid 2 */
+
+        SELECT EuclideanDistance
+        (
+            vX,
+            vY,
+            X,
+            Y
+        )
+        INTO d2
+        FROM Centroids
+        WHERE ClusterID = 2;
+
+        /* Assign nearest cluster */
+
+        IF d1 <= d2 THEN
+
+            UPDATE DataPoints
+            SET ClusterID = 1
+            WHERE PointID = vPointID;
+
+        ELSE
+
+            UPDATE DataPoints
+            SET ClusterID = 2
+            WHERE PointID = vPointID;
+
+        END IF;
+
+        SET vPointID = vPointID + 1;
+
+    END WHILE;
+
+END$$
+
+DELIMITER ;
+CALL AssignClusters();
+SELECT *
+FROM DataPoints
+ORDER BY PointID;
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS UpdateCentroids$$
+
+CREATE PROCEDURE UpdateCentroids()
+BEGIN
+
+    DECLARE vClusterID INT DEFAULT 1;
+    DECLARE vMaxCluster INT;
+
+    DECLARE vAvgX DOUBLE;
+    DECLARE vAvgY DOUBLE;
+
+    /* Number of clusters */
+
+    SELECT MAX(ClusterID)
+    INTO vMaxCluster
+    FROM Centroids;
+
+    WHILE vClusterID <= vMaxCluster DO
+
+        /* Compute average X and Y */
+
+        SELECT
+            AVG(X),
+            AVG(Y)
+        INTO
+            vAvgX,
+            vAvgY
+        FROM DataPoints
+        WHERE ClusterID = vClusterID;
+
+        /* Only update if cluster contains points */
+
+        IF vAvgX IS NOT NULL THEN
+
+            UPDATE Centroids
+            SET
+                X = vAvgX,
+                Y = vAvgY
+            WHERE ClusterID = vClusterID;
+
+        END IF;
+
+        SET vClusterID = vClusterID + 1;
+
+    END WHILE;
+
+END$$
+
+DELIMITER ;
+CALL UpdateCentroids();
+SELECT *
+FROM Centroids
+ORDER BY ClusterID;
+CALL AssignClusters();
+SELECT *
+FROM DataPoints
+ORDER BY PointID;
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS RunKMeans$$
+
+CREATE PROCEDURE RunKMeans
+(
+    IN pIterations INT
+)
+BEGIN
+
+    DECLARE vIteration INT DEFAULT 1;
+
+    WHILE vIteration <= pIterations DO
+
+        CALL AssignClusters();
+
+        CALL UpdateCentroids();
+
+        SET vIteration = vIteration + 1;
+
+    END WHILE;
+
+END$$
+
+DELIMITER ;
+CALL RunKMeans(10);
+SELECT
+    PointID,
+    X,
+    Y,
+    ClusterID
+FROM DataPoints
+ORDER BY ClusterID, PointID;
+SELECT *
+FROM Centroids
+ORDER BY ClusterID;
+UPDATE DataPoints
+SET ClusterID = NULL;
+
+DELETE FROM Centroids;
+
+INSERT INTO Centroids VALUES
+(1,2,10),
+(2,5,8);
+CALL RunKMeans(10);
+CALL RunKMeans(10);
+SELECT
+    PointID,
+    X,
+    Y,
+    ClusterID
+FROM DataPoints
+ORDER BY ClusterID, PointID;
+SELECT *
+FROM Centroids;
+SELECT
+    ClusterID,
+    COUNT(*) AS NumberOfPoints
+FROM DataPoints
+GROUP BY ClusterID;
+SELECT
+    CONCAT('Point ', PointID) AS Point,
+    CONCAT('(', X, ',', Y, ')') AS Coordinates,
+    CONCAT('Cluster ', ClusterID) AS AssignedCluster
+FROM DataPoints
+ORDER BY ClusterID, PointID;
+CALL RunKMeans(10);
+SELECT * FROM Centroids;
+CALL RunKMeans(10);

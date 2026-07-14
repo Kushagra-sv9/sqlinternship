@@ -1,0 +1,462 @@
+DROP DATABASE IF EXISTS week09;
+
+CREATE DATABASE week09;
+
+USE week09;
+DROP TABLE IF EXISTS chess_moves;
+
+CREATE TABLE chess_moves
+(
+    move_no INT AUTO_INCREMENT PRIMARY KEY,
+    first_player_move VARCHAR(15),
+    second_player_move VARCHAR(15)
+);
+DROP TABLE IF EXISTS move_results;
+
+CREATE TABLE move_results
+(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    piece VARCHAR(20),
+    player VARCHAR(10),
+    chess_move VARCHAR(15),
+    status VARCHAR(20)
+);
+TRUNCATE TABLE chess_moves;
+INSERT INTO chess_moves(first_player_move,second_player_move) VALUES
+('Nf3','Nf6'),
+('g3','d5'),
+('Bg2','e6'),
+('O-O','Be7'),
+('d3','O-O'),
+('Nbd2','c5'),
+('e4','Nc6'),
+('Re1','b5'),
+('e5','Nc7'),
+('Nf3','Qc7'),
+('Bf5','Bb7'),
+('h4','Rfc8'),
+('h5','h6'),
+('Ne3','Qd8'),
+('c4','bxc4'),
+('dxc4','d4'),
+('Ng4','Bf5'),
+('Nd2','Rcb8'),
+('Ne4','Ne7'),
+('b4','cxb4'),
+('Qxd4','Nf5'),
+('Qxd7','Qxd7'),
+('Ngf6+','gxf6'),
+('Nxf6+','Kg7'),
+('Nxd7','Bxg2'),
+('Nxb8','Bf3'),
+('Nd7','Be7'),
+('Be3','Rc7'),
+('Rac1','Nxe3'),
+('fxe3','Bc6'),
+('Nf6','Bxf6'),
+('exf6+','Kxf6'),
+('Kf2','Rg8'),
+('Red1','Rg2'),
+('Rd6','Rc5'),
+('g4','a5'),
+('Rd8','Bd5'),
+('Rg8','Be4'),
+('Ke2','Ke7'),
+('Kf2','Kf6'),
+('Ke2','Ke7'),
+('Kd2','Kf6'),
+('g5+','hxg5'),
+('h6','Bh7'),
+('Rf1+','1-0');
+SELECT COUNT(*) AS Total_Moves
+FROM chess_moves;
+SELECT *
+FROM chess_moves
+LIMIT 10;
+SELECT COUNT(*) FROM chess_moves;
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS validate_knight_moves$$
+
+CREATE PROCEDURE validate_knight_moves()
+
+BEGIN
+
+    DECLARE finished INT DEFAULT 0;
+
+    DECLARE whiteMove VARCHAR(15);
+    DECLARE blackMove VARCHAR(15);
+
+    DECLARE cur CURSOR FOR
+        SELECT first_player_move,
+               second_player_move
+        FROM chess_moves;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET finished = 1;
+
+    TRUNCATE TABLE move_results;
+
+    OPEN cur;
+
+    readLoop:
+    LOOP
+
+        FETCH cur INTO whiteMove, blackMove;
+
+        IF finished = 1 THEN
+            LEAVE readLoop;
+        END IF;
+
+        /* ---------- WHITE ---------- */
+
+        IF whiteMove LIKE 'N%' THEN
+
+            IF whiteMove REGEXP '^N([a-h]|[1-8])?([a-h]|[1-8])?x?[a-h][1-8][+#]?$' THEN
+
+                INSERT INTO move_results
+                (piece, player, chess_move, status)
+                VALUES
+                ('KNIGHT', 'WHITE', whiteMove, 'CORRECT');
+
+            ELSE
+
+                INSERT INTO move_results
+                (piece, player, chess_move, status)
+                VALUES
+                ('KNIGHT', 'WHITE', whiteMove, 'INCORRECT');
+
+            END IF;
+
+        END IF;
+
+        /* ---------- BLACK ---------- */
+
+        IF blackMove LIKE 'N%' THEN
+
+            IF blackMove REGEXP '^N([a-h]|[1-8])?([a-h]|[1-8])?x?[a-h][1-8][+#]?$' THEN
+
+                INSERT INTO move_results
+                (piece, player, chess_move, status)
+                VALUES
+                ('KNIGHT', 'BLACK', blackMove, 'CORRECT');
+
+            ELSE
+
+                INSERT INTO move_results
+                (piece, player, chess_move, status)
+                VALUES
+                ('KNIGHT', 'BLACK', blackMove, 'INCORRECT');
+
+            END IF;
+
+        END IF;
+
+    END LOOP;
+
+    CLOSE cur;
+
+END$$
+
+DELIMITER ;
+CALL validate_knight_moves();
+SELECT * FROM move_results;
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS validate_rook_moves$$
+
+CREATE PROCEDURE validate_rook_moves()
+
+BEGIN
+
+    DECLARE finished INT DEFAULT 0;
+
+    DECLARE whiteMove VARCHAR(15);
+    DECLARE blackMove VARCHAR(15);
+
+    DECLARE cur CURSOR FOR
+        SELECT first_player_move,
+               second_player_move
+        FROM chess_moves;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET finished = 1;
+
+    TRUNCATE TABLE move_results;
+
+    OPEN cur;
+
+    readLoop:
+    LOOP
+
+        FETCH cur INTO whiteMove, blackMove;
+
+        IF finished = 1 THEN
+            LEAVE readLoop;
+        END IF;
+
+        /* ==========================
+           WHITE ROOK
+           ========================== */
+
+        IF whiteMove LIKE 'R%' THEN
+
+            /*
+                Valid Examples
+
+                Re1
+                Rac1
+                Red1
+                R1d1
+                Rxd8
+                Rf1+
+                Rc7#
+            */
+
+            IF whiteMove REGEXP '^R([a-h]|[1-8])?([a-h]|[1-8])?x?[a-h][1-8][+#]?$'
+            THEN
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'ROOK',
+                    'WHITE',
+                    whiteMove,
+                    'CORRECT'
+                );
+
+            ELSE
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'ROOK',
+                    'WHITE',
+                    whiteMove,
+                    'INCORRECT'
+                );
+
+            END IF;
+
+        END IF;
+
+        /* ==========================
+           BLACK ROOK
+           ========================== */
+
+        IF blackMove LIKE 'R%' THEN
+
+            IF blackMove REGEXP '^R([a-h]|[1-8])?([a-h]|[1-8])?x?[a-h][1-8][+#]?$'
+            THEN
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'ROOK',
+                    'BLACK',
+                    blackMove,
+                    'CORRECT'
+                );
+
+            ELSE
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'ROOK',
+                    'BLACK',
+                    blackMove,
+                    'INCORRECT'
+                );
+
+            END IF;
+
+        END IF;
+
+    END LOOP;
+
+    CLOSE cur;
+
+END$$
+
+DELIMITER ;
+CALL validate_rook_moves();
+SELECT *
+FROM move_results;
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS validate_bishop_moves$$
+
+CREATE PROCEDURE validate_bishop_moves()
+
+BEGIN
+
+    DECLARE finished INT DEFAULT 0;
+
+    DECLARE whiteMove VARCHAR(15);
+    DECLARE blackMove VARCHAR(15);
+
+    DECLARE cur CURSOR FOR
+
+        SELECT first_player_move,
+               second_player_move
+        FROM chess_moves;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND
+        SET finished = 1;
+
+    TRUNCATE TABLE move_results;
+
+    OPEN cur;
+
+    readLoop:
+    LOOP
+
+        FETCH cur
+        INTO whiteMove,
+             blackMove;
+
+        IF finished = 1 THEN
+            LEAVE readLoop;
+        END IF;
+
+        /* ==========================
+           WHITE BISHOP
+           ========================== */
+
+        IF whiteMove LIKE 'B%' THEN
+
+            IF whiteMove REGEXP '^B([a-h]|[1-8])?([a-h]|[1-8])?x?[a-h][1-8][+#]?$'
+            THEN
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'BISHOP',
+                    'WHITE',
+                    whiteMove,
+                    'CORRECT'
+                );
+
+            ELSE
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'BISHOP',
+                    'WHITE',
+                    whiteMove,
+                    'INCORRECT'
+                );
+
+            END IF;
+
+        END IF;
+
+        /* ==========================
+           BLACK BISHOP
+           ========================== */
+
+        IF blackMove LIKE 'B%' THEN
+
+            IF blackMove REGEXP '^B([a-h]|[1-8])?([a-h]|[1-8])?x?[a-h][1-8][+#]?$'
+            THEN
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'BISHOP',
+                    'BLACK',
+                    blackMove,
+                    'CORRECT'
+                );
+
+            ELSE
+
+                INSERT INTO move_results
+                (
+                    piece,
+                    player,
+                    chess_move,
+                    status
+                )
+
+                VALUES
+                (
+                    'BISHOP',
+                    'BLACK',
+                    blackMove,
+                    'INCORRECT'
+                );
+
+            END IF;
+
+        END IF;
+
+    END LOOP;
+
+    CLOSE cur;
+
+END$$
+
+DELIMITER ;
+CALL validate_bishop_moves();
+SELECT *
+FROM move_results;
+CALL validate_knight_moves();
+SELECT * FROM move_results;
+
+CALL validate_rook_moves();
+SELECT * FROM move_results;
+
+CALL validate_bishop_moves();
+SELECT * FROM move_results;
